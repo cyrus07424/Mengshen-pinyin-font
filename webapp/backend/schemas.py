@@ -32,7 +32,7 @@ class CanvasModel(BaseModel):
 
 
 class FontRef(BaseModel):
-    source: str  # "upload" | "builtin:han_serif" | "builtin:handwritten"
+    source: str  # "upload" | "builtin:han_serif" | "builtin:handwritten" | "builtin:han_sans"
     path: str
     original_filename: str
     sha256: str
@@ -143,7 +143,7 @@ class ProjectPatchRequest(BaseModel):
 
 
 class BuiltinSelectRequest(BaseModel):
-    style: Literal["han_serif", "handwritten"]
+    style: Literal["han_serif", "handwritten", "han_sans"]
 
 
 class LicenseAcknowledgeRequest(BaseModel):

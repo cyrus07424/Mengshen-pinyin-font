@@ -14,6 +14,7 @@ OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 # Font-specific directories
 HAN_SERIF_FONT_DIR = FONTS_DIR / "han-serif"
 HANDWRITTEN_FONT_DIR = FONTS_DIR / "handwritten"
+HAN_SANS_FONT_DIR = FONTS_DIR / "han-sans"
 
 
 class ProjectPaths:

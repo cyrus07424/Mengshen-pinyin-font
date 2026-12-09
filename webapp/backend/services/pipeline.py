@@ -52,6 +52,12 @@ BUILTIN_FONTS = {
         "base_path": FontConstants.HANDWRITTEN_FONT_PATH,
         "pinyin_path": FontConstants.HANDWRITTEN_ALPHABET_FONT_PATH,
     },
+    "han_sans": {
+        "label": "Sarasa Gothic SC (ゴシック体)",
+        "font_type": FontType.HAN_SANS,
+        "base_path": FontConstants.HAN_SANS_FONT_PATH,
+        "pinyin_path": FontConstants.HAN_SANS_ALPHABET_FONT_PATH,
+    },
 }
 
 # Build progress mapped from FontBuilder's INFO log messages

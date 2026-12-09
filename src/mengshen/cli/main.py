@@ -26,6 +26,7 @@ class FontGenerationCLI:
 Examples:
   %(prog)s -t han_serif     Generate han serif style font
   %(prog)s -t handwritten   Generate handwritten style font
+  %(prog)s -t han_sans      Generate han sans style font
   %(prog)s --help           Show this help message
             """,
         )
@@ -33,7 +34,7 @@ Examples:
         parser.add_argument(
             "-t",
             "--style",
-            choices=["han_serif", "handwritten"],
+            choices=["han_serif", "handwritten", "han_sans"],
             default="han_serif",
             help="Font style to generate (default: han_serif)",
         )
@@ -62,6 +63,7 @@ Examples:
         type_mapping = {
             "han_serif": FontType.HAN_SERIF,
             "handwritten": FontType.HANDWRITTEN,
+            "han_sans": FontType.HAN_SANS,
         }
         return type_mapping[style_str]
 
@@ -71,6 +73,8 @@ Examples:
             style = "han_serif"  # the pinyin letters come from M+
         elif font_type == FontType.HANDWRITTEN:
             style = "handwritten"  # the pinyin letters come from SetoFont
+        elif font_type == FontType.HAN_SANS:
+            style = "han_sans"  # the pinyin letters come from Sarasa Gothic SC
         else:
             raise ValueError(f"Unsupported font type: {font_type}")
 
@@ -93,6 +97,8 @@ Examples:
             filename = "Mengshen-HanSerif.ttf"
         elif font_type == FontType.HANDWRITTEN:
             filename = "Mengshen-Handwritten.ttf"
+        elif font_type == FontType.HAN_SANS:
+            filename = "Mengshen-HanSans.ttf"
         else:
             raise ValueError(f"Unsupported font type: {font_type}")
 

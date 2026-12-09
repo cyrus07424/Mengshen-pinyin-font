@@ -4,7 +4,7 @@ from collections.abc import MutableMapping
 from datetime import UTC, datetime
 from typing import Any, cast
 
-from ..config import FONT_REVISION, HAN_SERIF, HANDWRITTEN, FontType
+from ..config import FONT_REVISION, HAN_SANS, HAN_SERIF, HANDWRITTEN, FontType
 from ..font_types import NameTable
 
 # A font counts time in seconds from this moment, not from 1970.
@@ -13,6 +13,7 @@ FONT_EPOCH = datetime(1904, 1, 1, tzinfo=UTC)
 PRESET_NAME_TABLES = {
     FontType.HAN_SERIF: HAN_SERIF,
     FontType.HANDWRITTEN: HANDWRITTEN,
+    FontType.HAN_SANS: HAN_SANS,
 }
 
 

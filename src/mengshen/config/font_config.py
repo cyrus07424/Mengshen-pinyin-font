@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
-from .paths import HAN_SERIF_FONT_DIR, HANDWRITTEN_FONT_DIR
+from .paths import HAN_SANS_FONT_DIR, HAN_SERIF_FONT_DIR, HANDWRITTEN_FONT_DIR
 
 
 class FontType(Enum):
@@ -12,6 +12,7 @@ class FontType(Enum):
 
     HAN_SERIF = "han_serif"
     HANDWRITTEN = "handwritten"
+    HAN_SANS = "han_sans"
     # Webapp-defined font profile; requires explicit FontMetadata/name table
     # injection (FontConfig has no entry for it and will raise)
     CUSTOM = "custom"
@@ -53,12 +54,15 @@ class FontConstants:
     HANDWRITTEN_FONT_PATH = (
         HANDWRITTEN_FONT_DIR / "XiaolaiMonoSC-without-Hangul-Regular.ttf"
     )
+    HAN_SANS_FONT_PATH = HAN_SANS_FONT_DIR / "SarasaGothicSC-Regular.ttf"
 
     # Alphabet font paths
     HAN_SERIF_ALPHABET_FONT_PATH = HAN_SERIF_FONT_DIR / "mplus-1m-medium.ttf"
     HANDWRITTEN_ALPHABET_FONT_PATH = (
         HANDWRITTEN_FONT_DIR / "latin-alphabet-of-SetoFont-SP.ttf"
     )
+    # Sarasa Gothic SC carries the pinyin letters itself (its Latin is Inter)
+    HAN_SANS_ALPHABET_FONT_PATH = HAN_SANS_FONT_PATH
 
     # Pronunciation indices
     NORMAL_PRONUNCIATION = 0
@@ -113,6 +117,21 @@ class FontConfig:
             is_avoid_overlapping_mode=True,  # handwritten では重なり回避モードを有効 - 文字配置に重要
             x_scale_reduction_for_avoid_overlapping=0.1,  # 上記のモードの際に x軸をどれだけ縮小するか
         ),
+        FontType.HAN_SANS: FontMetadata(
+            pinyin_canvas=PinyinCanvas(
+                width=850.0,  # ピンイン表示部の幅
+                height=283.3,  # ピンイン表示部の高さ
+                base_line=935.0,  # ベースラインからの高さ
+                tracking=22.145,  # 拼音の標準空白幅： Tracking is about uniform spacing across a text selection.
+            ),
+            hanzi_canvas=HanziCanvas(
+                width=1000.0,  # 基準にする漢字の表示部の幅
+                height=1000.0,  # 基準にする漢字の表示部の高さ
+            ),
+            # han_serif と同じく重なり回避モードを無効（初期値は han_serif 起点）
+            is_avoid_overlapping_mode=False,  # han_sans では重なり回避モードを無効
+            x_scale_reduction_for_avoid_overlapping=0.1,  # 上記のモードの際に x軸をどれだけ縮小するか
+        ),
     }
 
     @classmethod
@@ -129,6 +148,8 @@ class FontConfig:
             return FontConstants.HAN_SERIF_FONT_PATH
         if font_type == FontType.HANDWRITTEN:
             return FontConstants.HANDWRITTEN_FONT_PATH
+        if font_type == FontType.HAN_SANS:
+            return FontConstants.HAN_SANS_FONT_PATH
         raise ValueError(f"Unsupported font type: {font_type}")
 
     @classmethod
@@ -138,4 +159,6 @@ class FontConfig:
             return FontConstants.HAN_SERIF_ALPHABET_FONT_PATH
         if font_type == FontType.HANDWRITTEN:
             return FontConstants.HANDWRITTEN_ALPHABET_FONT_PATH
+        if font_type == FontType.HAN_SANS:
+            return FontConstants.HAN_SANS_ALPHABET_FONT_PATH
         raise ValueError(f"Unsupported font type: {font_type}")

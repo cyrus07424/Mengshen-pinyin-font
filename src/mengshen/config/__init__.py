@@ -12,6 +12,7 @@ from .font_config import (
 )
 from .font_name_tables import (
     FONT_REVISION,
+    HAN_SANS,
     HAN_SERIF,
     HANDWRITTEN,
     VERSION,
@@ -22,6 +23,7 @@ from .paths import ProjectPaths
 __all__ = [
     "FONT_REVISION",
     "HANDWRITTEN",
+    "HAN_SANS",
     "HAN_SERIF",
     "VERSION",
     "BuildInputs",

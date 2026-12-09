@@ -3,7 +3,7 @@
 萌神（Mengshen）拼音フォントは、中国語の漢字の上に拼音を表示するフォントを作るプロジェクト。
 読みのデータ（`res/phonics/unicode_mapping_table/overwrite.txt` と submodule `res/pinyin-data`）と
 多音字の語句表（`res/phonics/duo_yin_zi/phrases.txt`）から、GSUB の `rclt` で文脈に応じて読みを替え、
-IVS で読みを選べる TTF を 2 書体（`han_serif`、`handwritten`）作る。ビルドの本体は `src/mengshen/`。
+IVS で読みを選べる TTF を 3 書体（`han_serif`、`handwritten`、`han_sans`）作る。ビルドの本体は `src/mengshen/`。
 
 ## 作業の進め方
 

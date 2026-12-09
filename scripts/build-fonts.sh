@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the fonts into outputs/ from the data and base fonts in this checkout.
 #
-#   scripts/build-fonts.sh [han_serif|handwritten ...]    (default: both)
+#   scripts/build-fonts.sh [han_serif|handwritten|han_sans ...]    (default: all)
 #
 # CI and the release workflow build the fonts with this script, so a local
 # build takes the same steps:
@@ -23,11 +23,11 @@ styles=()
 
 for arg in "$@"; do
   case "$arg" in
-    han_serif|handwritten) styles+=("$arg") ;;
-    *) echo "usage: $0 [han_serif|handwritten ...]" >&2; exit 2 ;;
+    han_serif|handwritten|han_sans) styles+=("$arg") ;;
+    *) echo "usage: $0 [han_serif|handwritten|han_sans ...]" >&2; exit 2 ;;
   esac
 done
-[ ${#styles[@]} -gt 0 ] || styles=(han_serif handwritten)
+[ ${#styles[@]} -gt 0 ] || styles=(han_serif handwritten han_sans)
 
 [ -f "$root/res/pinyin-data/pinyin.txt" ] || {
   echo "res/pinyin-data is empty: run git submodule update --init res/pinyin-data" >&2
