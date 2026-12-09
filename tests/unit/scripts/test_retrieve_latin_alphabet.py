@@ -74,7 +74,5 @@ def test_a_failing_otfccdump_is_reported_as_such(temp_dir):
 
 
 @pytest.mark.unit
-def test_han_sans_is_a_style():
-    assert retrieve_latin_alphabet.parse_args(["--style", "han_sans"]).style == (
-        "han_sans"
-    )
+def test_sans_is_a_style():
+    assert retrieve_latin_alphabet.parse_args(["--style", "sans"]).style == "sans"

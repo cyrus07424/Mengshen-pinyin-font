@@ -3,7 +3,7 @@
 
     python .claude/skills/phrase-interference/scripts/check.py --fonts DIR
 
-DIR holds han_serif.ttf and handwritten.ttf built from this checkout
+DIR holds serif.ttf and handwritten.ttf built from this checkout
 (`scripts/run.sh` builds them and calls this).
 
 Property: when every listed phrase that occurs in a text agrees on the reading
@@ -36,13 +36,13 @@ from typing import NamedTuple
 
 SKILL = Path(__file__).resolve().parents[1]
 ROOT = SKILL.parents[2]
-sys.path.insert(0, str(ROOT / "res" / "phonics" / "duo_yin_zi" / "scripts"))
 sys.path.insert(0, str(SKILL.parent / "reading-triage" / "scripts"))
 
-import phrase_source
 from phrase_check import Shaper
 
-STYLES = ("han_serif", "handwritten")
+from mengshen.phonics import phrase_source
+
+STYLES = ("serif", "handwritten")
 KNOWN = SKILL / "known-findings.tsv"
 KNOWN_HEADER = "# text\texpected\tshown\tphrases (regenerate with --write-known)\n"
 

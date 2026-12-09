@@ -131,10 +131,8 @@ class TestRealBundles:
     @pytest.mark.parametrize(
         ("style", "letters"),
         [
-            ("han_serif", {"ê̄", "ê̌", "m̄", "m̀"}),
-            # Sarasa Gothic SC has every precomposed pinyin letter; only the
-            # letters without a code point are composed.
-            ("han_sans", {"ê̄", "ê̌", "m̄", "m̀"}),
+            ("serif", {"ê̄", "ê̌", "m̄", "m̀"}),
+            ("sans", {"ê̄", "ê̌", "m̄", "m̀"}),
             (
                 "handwritten",
                 {
@@ -150,9 +148,9 @@ class TestRealBundles:
         ],
     )
     def test_builtin_bundle_letters(self, style, letters):
-        from mengshen.config.font_config import FontConfig, FontType
+        from mengshen.config import style_named
 
-        font_path = FontConfig.get_alphabet_font_path(FontType(style))
+        font_path = style_named(style).alphabet_font
         glyphs = bg.bundled_glyphs_for_font(font_path)
         assert set(glyphs) == letters
         for letter, glyph in glyphs.items():
@@ -163,18 +161,18 @@ class TestRealBundles:
         ("style", "letters"),
         [
             # mplus: every a-family glyph is double-story -> ɑ (+ tone mark)
-            ("han_serif", {"a", "ā", "á", "ǎ", "à"}),
-            # Sarasa (Inter): a-family is double-story too -> ɑ (+ tone mark)
-            ("han_sans", {"a", "ā", "á", "ǎ", "à"}),
+            ("serif", {"a", "ā", "á", "ǎ", "à"}),
+            # Sarasa (Inter Latin): same, its own ɑ takes the tone marks
+            ("sans", {"a", "ā", "á", "ǎ", "à"}),
             # Seto: only ǎ is single-story; a ā á à are rebuilt on its body
             ("handwritten", {"a", "ā", "á", "à"}),
         ],
     )
     def test_builtin_single_story_a_overrides(self, style, letters):
         """Issue #15: pinyin a is the single-story ɑ, consistently."""
-        from mengshen.config.font_config import FontConfig, FontType
+        from mengshen.config import style_named
 
-        font_path = FontConfig.get_alphabet_font_path(FontType(style))
+        font_path = style_named(style).alphabet_font
         overrides = bg.bundled_overrides_for_font(font_path)
         assert set(overrides) == letters
         for letter, glyph in overrides.items():

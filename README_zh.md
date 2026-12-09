@@ -13,15 +13,18 @@ OSS の多音字に対応した拼音フォント及びその作成ツールで�
 
 ## 字体预览
 
-![explain_han_serif](./imgs/explain_han_serif.png)
+![explain_serif](./imgs/explain_serif.png)
 ![explain_handwritten](./imgs/explain_handwritten.png)
 
 ## 下载与安装
 
 **[下载](https://github.com/MaruTama/Mengshen-pinyin-font/releases)**
 
-在发布页面的 Assets 中下载 `Mengshen-HanSerif.ttf`（宋体）、`Mengshen-Handwritten.ttf`（手写体）或 `Mengshen-HanSans.ttf`（黑体）。
+在发布页面的 Assets 中下载 `Mengshen-Serif.ttf`（宋体）、`Mengshen-Handwritten.ttf`（手写体）或 `Mengshen-Sans.ttf`（黑体）。
 字体内显示的版本号与发布版本对应：例如 "Version 2.001" 即发布版 2.0.1。
+
+在字体列表中显示为 **萌神宋体**、**萌神手写体** 和 **萌神黑体**（英文环境下为 Mengshen Serif、Mengshen Handwritten 和 Mengshen Sans）。
+3.0.0 之前，宋体文件为 `Mengshen-HanSerif.ttf`，字体名为“Mengshen-HanSerif”（Windows 上为“Mengshen-Regular”），手写体的字体名为“Mengshen-Handwritten”。请先删除旧字体再安装新字体，并在文档中重新选择新的字体名。
 
 安装方法：
 
@@ -45,9 +48,9 @@ OSS の多音字に対応した拼音フォント及びその作成ツールで�
 
 | 变体 | 风格 | 基础字体 |
 | :-: | :-: | :-: |
-| Mengshen-HanSerif | 宋体 | Source Han Serif + M+ M Type-1 |
-| Mengshen-Handwritten | 手写体 | Xiaolai Mono SC + SetoFontSP |
-| Mengshen-HanSans | 黑体 | Sarasa Gothic SC |
+| Mengshen Serif（萌神宋体） | 宋体 | Source Han Serif + M+ M Type-1 |
+| Mengshen Handwritten（萌神手写体） | 手写体 | Xiaolai Mono SC + SetoFontSP |
+| Mengshen Sans（萌神黑体） | 黑体 | Sarasa Gothic SC |
 
 ## 多音字原理
 
@@ -99,7 +102,7 @@ OSS の多音字に対応した拼音フォント及びその作成ツールで�
 
 ## 构建字体
 
-`scripts/build-fonts.sh` 会把三种风格的字体生成到 `outputs/`。需要安装了项目依赖的 Python（`uv sync`）。脚本会自动下载所需的 otfcc-rs 工具（Linux x64 和 macOS arm64）。
+`scripts/build-fonts.sh` 会把两种风格的字体生成到 `outputs/`。需要安装了项目依赖的 Python（`uv sync`）。脚本会自动下载所需的 otfcc-rs 工具（Linux x64 和 macOS arm64）。
 
 ```bash
 git submodule update --init res/pinyin-data
@@ -110,9 +113,9 @@ uv run scripts/build-fonts.sh
 只构建一种风格时，指定风格名：
 
 ```bash
-uv run scripts/build-fonts.sh han_serif
+uv run scripts/build-fonts.sh serif
 uv run scripts/build-fonts.sh handwritten
-uv run scripts/build-fonts.sh han_sans
+uv run scripts/build-fonts.sh sans
 ```
 
 详情及其他平台的步骤请参阅 [字体构建指南（英文）](./docs/dev/BUILD.md)。

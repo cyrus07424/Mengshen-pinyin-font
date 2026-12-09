@@ -13,15 +13,18 @@ English | [简体中文](./README_zh.md) | [日本語](./README_ja.md)
 
 ## Font preview
 
-![explain_han_serif](./imgs/explain_han_serif.png)
+![explain_serif](./imgs/explain_serif.png)
 ![explain_handwritten](./imgs/explain_handwritten.png)
 
 ## Download and install
 
 **[Download](https://github.com/MaruTama/Mengshen-pinyin-font/releases)**
 
-From a release's Assets, download `Mengshen-HanSerif.ttf` (serif), `Mengshen-Handwritten.ttf` (handwritten) or `Mengshen-HanSans.ttf` (sans).
+From a release's Assets, download `Mengshen-Serif.ttf` (serif), `Mengshen-Handwritten.ttf` (handwritten) or `Mengshen-Sans.ttf` (sans).
 The version shown inside the font matches the release: "Version 2.001" is release 2.0.1.
+
+In the font menu they are **Mengshen Serif**, **Mengshen Handwritten** and **Mengshen Sans** (in Chinese 萌神宋体, 萌神手写体 and 萌神黑体, in Japanese 萌神明朝体, 萌神手書き体 and 萌神ゴシック体).
+Before 3.0.0 the serif font was `Mengshen-HanSerif.ttf`, named "Mengshen-HanSerif" ("Mengshen-Regular" on Windows), and the handwritten font was named "Mengshen-Handwritten". Uninstall the old fonts, install the new ones, and choose the new names again in your documents.
 
 How to install a font:
 
@@ -43,11 +46,11 @@ Intended for learners of Chinese and Japanese.
 - Simplified, Traditional, Japanese, Hiragana, Katakana
 - Three styles (Serif, Handwritten, Sans)
 
-| Variant | Style | Based on |
+| Font | Style | Based on |
 | :-: | :-: | :-: |
-| Mengshen-HanSerif | Serif | Source Han Serif + M+ M Type-1 |
-| Mengshen-Handwritten | Handwritten | Xiaolai Mono SC + SetoFontSP |
-| Mengshen-HanSans | Sans (Gothic) | Sarasa Gothic SC |
+| Mengshen Serif | Serif | Source Han Serif + M+ M Type-1 |
+| Mengshen Handwritten | Handwritten | Xiaolai Mono SC + SetoFontSP |
+| Mengshen Sans | Sans | Sarasa Gothic SC |
 
 ## How homographs work
 
@@ -110,9 +113,9 @@ uv run scripts/build-fonts.sh
 To build one style only, name it:
 
 ```bash
-uv run scripts/build-fonts.sh han_serif
+uv run scripts/build-fonts.sh serif
 uv run scripts/build-fonts.sh handwritten
-uv run scripts/build-fonts.sh han_sans
+uv run scripts/build-fonts.sh sans
 ```
 
 See the [Build Guide](./docs/dev/BUILD.md) for details and other platforms.

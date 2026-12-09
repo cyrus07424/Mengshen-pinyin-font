@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the fonts into outputs/ from the data and base fonts in this checkout.
 #
-#   scripts/build-fonts.sh [han_serif|handwritten|han_sans ...]    (default: all)
+#   scripts/build-fonts.sh [serif|handwritten|sans ...]    (default: all three)
 #
 # CI and the release workflow build the fonts with this script, so a local
 # build takes the same steps:
@@ -23,11 +23,11 @@ styles=()
 
 for arg in "$@"; do
   case "$arg" in
-    han_serif|handwritten|han_sans) styles+=("$arg") ;;
-    *) echo "usage: $0 [han_serif|handwritten|han_sans ...]" >&2; exit 2 ;;
+    serif|handwritten|sans) styles+=("$arg") ;;
+    *) echo "usage: $0 [serif|handwritten|sans ...]" >&2; exit 2 ;;
   esac
 done
-[ ${#styles[@]} -gt 0 ] || styles=(han_serif handwritten han_sans)
+[ ${#styles[@]} -gt 0 ] || styles=(serif handwritten sans)
 
 [ -f "$root/res/pinyin-data/pinyin.txt" ] || {
   echo "res/pinyin-data is empty: run git submodule update --init res/pinyin-data" >&2
@@ -41,8 +41,8 @@ cd "$root"
 mkdir -p outputs tmp/json
 
 echo "== tables"
-(cd res/phonics/unicode_mapping_table && "$python_bin" make_unicode_pinyin_map_table.py)
-"$python_bin" res/phonics/duo_yin_zi/scripts/make_pattern_table.py
+"$python_bin" -m mengshen.phonics.make_unicode_pinyin_map_table
+"$python_bin" -m mengshen.phonics.make_pattern_table
 
 for style in "${styles[@]}"; do
   echo "== $style"
