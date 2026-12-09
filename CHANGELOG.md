@@ -1,5 +1,38 @@
 # Changelog
 
+## [4.0.0](https://github.com/cyrus07424/Mengshen-pinyin-font/compare/v3.0.0...v4.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **fonts:** name the fonts Mengshen Serif and Mengshen Handwritten ([#205](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/205))
+
+### Features
+
+* **font:** add the han_sans style based on Sarasa Gothic SC ([#1](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/1)) ([11da0ae](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/11da0ae5a3512f04a8bd354ca4bb361704a30eef))
+* **fonts:** name the fonts Mengshen Serif and Mengshen Handwritten ([#205](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/205)) ([32b04f0](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/32b04f0e564b40e531fc43f1c9ccd9403d9a68c4))
+
+
+### Bug Fixes
+
+* **build:** build the fonts with otfcc-rs v0.10.5 ([#159](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/159)) ([2f95cd6](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/2f95cd68d0afd40251239d541ac404b24a622027))
+* **font-builder:** reject 65,536 glyphs, one more than a font can count ([952f93e](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/952f93e6237f79e0dfd56cad3ddac21d3bd70f11)), closes [#121](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/121)
+* **glyph-manager:** give the no-pinyin glyph the width of its pinyin glyphs ([6a0370b](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/6a0370bc24b7afec28420ffa533242a874654d14))
+* **glyph-manager:** give the no-pinyin glyph the width of its pinyin glyphs ([eb568f7](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/eb568f7f2abe82718003d46d18667dd20dc5d614)), closes [#127](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/127)
+* **gsub:** keep both readings when two listed phrases overlap ([#163](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/163)) ([2cfe155](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/2cfe1559d8a86de77dda8635140ee54a53f83458))
+* **handwritten:** raise the pinyin 15 units clear of tall characters ([#135](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/135)) ([b4ad07d](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/b4ad07d72d5b6c2246f9e47c28ce67300ecc5cd3))
+* **name:** give the handwritten vendor URL the Unicode encoding ([#187](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/187)) ([f2444ae](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/f2444ae273acefe05e2c40afcd1ba78d2bf27c7d))
+* **scripts:** stop when otfccdump or jq exits with an error ([#193](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/193)) ([f8db812](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/f8db8122e58a5d56d4574df0e801e3ee6d17d8e6))
+* **version:** give every project version its own font version ([#136](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/136)) ([6f86021](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/6f8602130ce28c5c39325eff4b19d878423477d5))
+* **version:** read the version from the checkout's pyproject.toml first ([a3ce632](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/a3ce632ec9557174524d5b988adc1ae13def3e99))
+
+
+### Performance Improvements
+
+* **build:** build the font in an otfcc-rs v2 dump of the base font ([#199](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/199)) ([58d30ec](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/58d30ec563c3871fc0c9aa9d7ae237c8f7dcc86a))
+* **build:** share contours with the source glyph in the no-pinyin glyph ([#158](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/158)) ([ce5c764](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/ce5c764d41724b09809a8dfccecd867922b24605))
+* **scripts:** write the glyf template without pretty-printing ([#198](https://github.com/cyrus07424/Mengshen-pinyin-font/issues/198)) ([3549e49](https://github.com/cyrus07424/Mengshen-pinyin-font/commit/3549e49faeea1984697866674bf6a5b2dd8e354c))
+
 ## [3.0.0](https://github.com/MaruTama/Mengshen-pinyin-font/compare/v2.0.2...v3.0.0) (2026-12-09)
 
 
