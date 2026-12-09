@@ -46,7 +46,7 @@ def font(tmp_path: Path) -> Path:
 
 @pytest.fixture
 def directory(tmp_path: Path) -> Path:
-    return tmp_path / "template_han_serif"
+    return tmp_path / "template_serif"
 
 
 def test_the_font_is_dumped_as_one_file_per_glyph(font, directory):
@@ -103,10 +103,10 @@ def test_the_same_font_at_another_path_is_not_dumped_again(font, directory, tmp_
 
 
 def test_a_linked_directory_is_emptied_before_a_new_dump(font, tmp_path):
-    cache = tmp_path / "cache" / "template_han_serif"
+    cache = tmp_path / "cache" / "template_serif"
     cache.mkdir(parents=True)
     (cache / "generated.json").write_text("{}", encoding="utf-8")
-    link = tmp_path / "template_han_serif"
+    link = tmp_path / "template_serif"
     link.symlink_to(cache)
 
     TemplateJsonMaker(FakeOtfccdump()).make_template(str(font), link)
@@ -143,6 +143,6 @@ def test_a_failing_otfccdump_stops_and_the_next_run_dumps_again(font, directory)
 
 
 @pytest.mark.unit
-def test_han_sans_is_a_style_with_its_own_template_directory():
-    assert parse_args(["--style", "han_sans"]).style == "han_sans"
-    assert template_dir_for("han_sans").name == "template_han_sans"
+def test_sans_is_a_style_with_its_own_template_directory():
+    assert parse_args(["--style", "sans"]).style == "sans"
+    assert template_dir_for("sans").name == "template_sans"

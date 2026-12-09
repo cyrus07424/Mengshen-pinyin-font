@@ -8,35 +8,33 @@ and provides the expected values for different font types.
 import pytest
 
 from mengshen.config import (
-    FontConfig,
     FontMetadata,
     FontType,
     HanziCanvas,
     PinyinCanvas,
+    style_of,
 )
 
 
-class TestFontConfig:
-    """Test FontConfig class functionality."""
+class TestStyleMetadata:
+    """Test style_named, style_of class functionality."""
 
     @pytest.mark.unit
     def test_font_config_initialization(self):
-        """Test that FontConfig initializes correctly."""
+        """Test that style_named, style_of initializes correctly."""
         # Should not raise any exceptions
-        han_serif_config = FontConfig.get_config(FontType.HAN_SERIF)
-        handwritten_config = FontConfig.get_config(FontType.HANDWRITTEN)
-        han_sans_config = FontConfig.get_config(FontType.HAN_SANS)
+        serif_config = style_of(FontType.SERIF).metadata
+        handwritten_config = style_of(FontType.HANDWRITTEN).metadata
 
-        assert isinstance(han_serif_config, FontMetadata)
+        assert isinstance(serif_config, FontMetadata)
         assert isinstance(handwritten_config, FontMetadata)
-        assert isinstance(han_sans_config, FontMetadata)
 
     @pytest.mark.unit
     @pytest.mark.parametrize(
         ("font_type", "expected_values"),
         [
             (
-                FontType.HAN_SERIF,
+                FontType.SERIF,
                 {
                     "pinyin_canvas": {
                         "width": 850.0,
@@ -63,25 +61,11 @@ class TestFontConfig:
                     "x_scale_reduction_for_avoid_overlapping": 0.1,
                 },
             ),
-            (
-                FontType.HAN_SANS,
-                {
-                    "pinyin_canvas": {
-                        "width": 850.0,
-                        "height": 283.3,
-                        "base_line": 935.0,
-                        "tracking": 22.145,
-                    },
-                    "hanzi_canvas": {"width": 1000.0, "height": 1000.0},
-                    "is_avoid_overlapping_mode": False,
-                    "x_scale_reduction_for_avoid_overlapping": 0.1,
-                },
-            ),
         ],
     )
     def test_font_configuration_values(self, font_type, expected_values):
         """Test font configuration values for all font types."""
-        config = FontConfig.get_config(font_type)
+        config = style_of(font_type).metadata
 
         # Test pinyin canvas configuration
         pinyin_expected = expected_values["pinyin_canvas"]
@@ -108,23 +92,21 @@ class TestFontConfig:
     @pytest.mark.unit
     def test_configuration_differences(self):
         """Test that different font types have different configurations."""
-        han_serif = FontConfig.get_config(FontType.HAN_SERIF)
-        handwritten = FontConfig.get_config(FontType.HANDWRITTEN)
+        serif = style_of(FontType.SERIF).metadata
+        handwritten = style_of(FontType.HANDWRITTEN).metadata
 
         # These should be different
-        assert han_serif.pinyin_canvas.width != handwritten.pinyin_canvas.width
-        assert han_serif.pinyin_canvas.height != handwritten.pinyin_canvas.height
-        assert han_serif.pinyin_canvas.base_line != handwritten.pinyin_canvas.base_line
-        assert han_serif.pinyin_canvas.tracking != handwritten.pinyin_canvas.tracking
-        assert (
-            han_serif.is_avoid_overlapping_mode != handwritten.is_avoid_overlapping_mode
-        )
+        assert serif.pinyin_canvas.width != handwritten.pinyin_canvas.width
+        assert serif.pinyin_canvas.height != handwritten.pinyin_canvas.height
+        assert serif.pinyin_canvas.base_line != handwritten.pinyin_canvas.base_line
+        assert serif.pinyin_canvas.tracking != handwritten.pinyin_canvas.tracking
+        assert serif.is_avoid_overlapping_mode != handwritten.is_avoid_overlapping_mode
 
         # These should be the same
-        assert han_serif.hanzi_canvas.width == handwritten.hanzi_canvas.width
-        assert han_serif.hanzi_canvas.height == handwritten.hanzi_canvas.height
+        assert serif.hanzi_canvas.width == handwritten.hanzi_canvas.width
+        assert serif.hanzi_canvas.height == handwritten.hanzi_canvas.height
         assert (
-            han_serif.x_scale_reduction_for_avoid_overlapping
+            serif.x_scale_reduction_for_avoid_overlapping
             == handwritten.x_scale_reduction_for_avoid_overlapping
         )
 
@@ -132,12 +114,12 @@ class TestFontConfig:
     def test_invalid_font_type(self):
         """Test that invalid font types raise appropriate errors."""
         with pytest.raises(ValueError, match="Unsupported font type"):
-            FontConfig.get_config(999)  # ty: ignore[invalid-argument-type]
+            style_of(999)  # ty: ignore[invalid-argument-type]
 
     @pytest.mark.unit
     def test_font_config_immutability(self):
         """Test that font configurations are immutable."""
-        config = FontConfig.get_config(FontType.HAN_SERIF)
+        config = style_of(FontType.SERIF).metadata
 
         # Dataclass is frozen, so these should raise AttributeError
         with pytest.raises(AttributeError):
@@ -153,8 +135,8 @@ class TestFontConfig:
     def test_configuration_consistency(self):
         """Test that configurations are consistent across calls."""
         # Multiple calls should return identical objects
-        config1 = FontConfig.get_config(FontType.HAN_SERIF)
-        config2 = FontConfig.get_config(FontType.HAN_SERIF)
+        config1 = style_of(FontType.SERIF).metadata
+        config2 = style_of(FontType.SERIF).metadata
 
         assert config1 == config2
         assert config1.pinyin_canvas == config2.pinyin_canvas
@@ -163,27 +145,18 @@ class TestFontConfig:
     @pytest.mark.unit
     def test_font_type_enum_values(self):
         """Test that FontType enum has expected values."""
-        assert FontType.HAN_SERIF.value == "han_serif"
+        assert FontType.SERIF.value == "serif"
         assert FontType.HANDWRITTEN.value == "handwritten"
-        assert FontType.HAN_SANS.value == "han_sans"
+        assert FontType.SANS.value == "sans"
         assert FontType.CUSTOM.value == "custom"
 
         # Preset types have configs; CUSTOM requires explicit injection
-        for font_type in [FontType.HAN_SERIF, FontType.HANDWRITTEN, FontType.HAN_SANS]:
-            config = FontConfig.get_config(font_type)
+        for font_type in [FontType.SERIF, FontType.HANDWRITTEN, FontType.SANS]:
+            config = style_of(font_type).metadata
             assert isinstance(config, FontMetadata)
 
         with pytest.raises(ValueError):
-            FontConfig.get_config(FontType.CUSTOM)
-
-    @pytest.mark.unit
-    def test_han_sans_font_paths(self):
-        """The han_sans base font is Sarasa Gothic SC, its own alphabet font."""
-        font_path = FontConfig.get_font_path(FontType.HAN_SANS)
-
-        assert font_path.name == "SarasaGothicSC-Regular.ttf"
-        assert font_path.parent.name == "han-sans"
-        assert FontConfig.get_alphabet_font_path(FontType.HAN_SANS) == font_path
+            style_of(FontType.CUSTOM)
 
 
 class TestPinyinCanvas:

@@ -9,7 +9,7 @@ font has but whose shape is replaced for pinyin (STYLE_OVERRIDES, e.g.
 single-story a) go to the bundle's "overrides" section.
 
 Usage (from the repository root):
-    python tools/make_bundled_pinyin_glyphs.py [--style han_serif|handwritten|han_sans]
+    python tools/make_bundled_pinyin_glyphs.py [--style serif|handwritten|sans]
 """
 
 import argparse
@@ -23,7 +23,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
-from mengshen.config.font_config import FontConfig, FontType
+from mengshen.config.styles import style_named
 from mengshen.utils.bundled_glyphs import (
     BUNDLED_GLYPHS_DIR,
     file_sha256,
@@ -42,16 +42,16 @@ from webapp.backend.services.preview_composer import _FontOutlines
 STYLE_RECIPES: dict[str, list[dict[str, Any]]] = {
     # mplus-1m-medium (upem 1000): has ê ế ề ḿ ń ň ǹ. Its own ǚ/ế top out
     # at 895/875; ê̄/ê̌ stack a reduced mark just above the circumflex.
-    "han_serif": [
+    "serif": [
         {"letter": "ê̄", "scale": 0.9, "gap": 35},  # ê̄
         {"letter": "ê̌", "scale": 0.6, "gap": 35},  # ê̌
         {"letter": "m̄"},  # m̄
         {"letter": "m̀"},  # m̀
     ],
     # Sarasa Gothic SC (upem 1000): has ê ế ề ḿ ń ň ǹ, like mplus, so the
-    # same starting point as han_serif: ê̄/ê̌ stack a reduced mark just
+    # same starting point as serif: ê̄/ê̌ stack a reduced mark just
     # above the circumflex.
-    "han_sans": [
+    "sans": [
         {"letter": "ê̄", "scale": 0.9, "gap": 35},  # ê̄
         {"letter": "ê̌", "scale": 0.6, "gap": 35},  # ê̌
         {"letter": "m̄"},  # m̄
@@ -87,7 +87,7 @@ STYLE_OVERRIDES: dict[str, list[dict[str, Any]]] = {
     # mplus: a/ā/á/ǎ/à are double-story; its own ɑ (U+0251) gets the
     # unchanged tone marks of ā/á/ǎ/à, re-centered over it (keeping each
     # mark's designed offset from the body center and its height).
-    "han_serif": [
+    "serif": [
         {"letter": "a", "base": "ɑ"},
         {"letter": "ā", "base": "ɑ", "mark_source": "ā"},
         {"letter": "á", "base": "ɑ", "mark_source": "á"},
@@ -95,8 +95,8 @@ STYLE_OVERRIDES: dict[str, list[dict[str, Any]]] = {
         {"letter": "à", "base": "ɑ", "mark_source": "à"},
     ],
     # Sarasa (Inter Latin): a/ā/á/ǎ/à are double-story; its own ɑ (U+0251)
-    # gets the unchanged tone marks of ā/á/ǎ/à, like han_serif.
-    "han_sans": [
+    # gets the unchanged tone marks of ā/á/ǎ/à, like serif.
+    "sans": [
         {"letter": "a", "base": "ɑ"},
         {"letter": "ā", "base": "ɑ", "mark_source": "ā"},
         {"letter": "á", "base": "ɑ", "mark_source": "á"},
@@ -213,7 +213,7 @@ def _override_entry(
 
 
 def build_bundle(style: str) -> dict[str, Any]:
-    font_path = FontConfig.get_alphabet_font_path(FontType(style))
+    font_path = style_named(style).alphabet_font
     outlines = _FontOutlines(str(font_path), "bundle")
     composed: dict[str, dict[str, Any]] = {}
 

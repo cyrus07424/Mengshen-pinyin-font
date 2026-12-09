@@ -1,4 +1,4 @@
-# han_sans のベースフォント
+# sans のベースフォント
 
 `SarasaGothicSC-Regular.ttf` は Sarasa Gothic SC Regular を、ほかの2書体の
 ベースフォント（Source Han Serif CN と Xiaolai Mono SC）がカバーする
@@ -36,5 +36,5 @@ opts = subset.Options(
 
 元のフォントは Sarasa Gothic のリリースから入手できます。
 ライセンスは SIL Open Font License 1.1 です（Sarasa Gothic 自体の
-著作権表記は `src/mengshen/config/font_name_tables.py` の `HAN_SANS` に
+著作権表記は `src/mengshen/config/font_name_tables.py` の `SANS` に
 転記しています）。

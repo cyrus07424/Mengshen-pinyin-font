@@ -1,6 +1,6 @@
 """CJK compatibility ideographs get pinyin glyphs in every style (issue #120).
 
-U+FA0C and U+FA0D have the same readings as U+5140 and U+55C0. HanSerif maps
+U+FA0C and U+FA0D have the same readings as U+5140 and U+55C0. Serif maps
 each pair to one glyph; Handwritten gives each code point its own glyph. Every
 glyph a code point maps to must carry its readings, whichever way the template
 shares glyphs.
@@ -10,14 +10,14 @@ from typing import override
 
 import pytest
 
-from mengshen.config import FontConfig, FontType, ProjectPaths
+from mengshen.config import FontType, ProjectPaths, style_of
 from mengshen.data import CharacterDataManager, MappingDataManager
 from mengshen.generation.hanzi_glyphs import HanziGlyphGenerator
 from mengshen.generation.pinyin_glyphs import FontGlyphDict, PinyinMetrics
 from mengshen.utils.pinyin_utils import simplification_pronunciation
 
 TEMPLATE_MAIN = {
-    FontType.HAN_SERIF: "template_main_han_serif.json",
+    FontType.SERIF: "template_main_serif.json",
     FontType.HANDWRITTEN: "template_main_handwritten.json",
 }
 
@@ -50,13 +50,13 @@ def _reading(glyphs: dict, name: str) -> str | None:
     return None
 
 
-@pytest.fixture(params=[FontType.HAN_SERIF, FontType.HANDWRITTEN], ids=lambda t: t.name)
+@pytest.fixture(params=[FontType.SERIF, FontType.HANDWRITTEN], ids=lambda t: t.name)
 def generated(request):
     font_type = request.param
     template = ProjectPaths().get_temp_json_path(TEMPLATE_MAIN[font_type])
     mapping = MappingDataManager.from_template(template)
     generator = HanziGlyphGenerator(
-        FontConfig.get_config(font_type),
+        style_of(font_type).metadata,
         CharacterDataManager(),
         mapping,
         pinyin_generator=None,  # ty: ignore[invalid-argument-type]

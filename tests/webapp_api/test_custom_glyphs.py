@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
+from mengshen.config import style_named
 from webapp.backend.schemas import CustomGlyphRecipe, ReadingOverride
 from webapp.backend.services import custom_glyphs, glyph_composer
 from webapp.backend.services.glyph_composer import BBox, Glyph
@@ -80,9 +81,8 @@ def _letters(client, project_id) -> dict:
 
 class TestFontGlyph:
     def test_extracts_quadratic_contours(self, store):
-        from mengshen.config.font_config import FontConstants
 
-        outlines = _FontOutlines(str(FontConstants.HAN_SERIF_ALPHABET_FONT_PATH), "x")
+        outlines = _FontOutlines(str(style_named("serif").alphabet_font), "x")
         glyph = custom_glyphs.font_glyph(outlines, "ē")
         assert glyph is not None
         assert glyph["advanceWidth"] > 0
@@ -90,9 +90,8 @@ class TestFontGlyph:
         assert custom_glyphs.font_glyph(outlines, E_MACRON_CIRCUMFLEX) is None
 
     def test_compose_e_circumflex_macron_from_mplus(self, store):
-        from mengshen.config.font_config import FontConstants
 
-        outlines = _FontOutlines(str(FontConstants.HAN_SERIF_ALPHABET_FONT_PATH), "x")
+        outlines = _FontOutlines(str(style_named("serif").alphabet_font), "x")
         base = _font_glyph(outlines, E_CIRCUMFLEX)
         result = custom_glyphs.compose_letter(
             None,
@@ -126,8 +125,8 @@ class TestLettersApi:
         assert letters[E_MACRON_CIRCUMFLEX]["name"] == "eh1"
         assert letters[E_MACRON_CIRCUMFLEX]["default_recipe"]["base"] == E_CIRCUMFLEX
 
-    def test_status_han_serif_has_precomposed_eh(self, client):
-        project_id = _project(client, "han_serif")
+    def test_status_serif_has_precomposed_eh(self, client):
+        project_id = _project(client, "serif")
         letters = _letters(client, project_id)
         assert letters[E_CIRCUMFLEX]["status"] == "font"
         assert letters["ế"]["status"] == "font"
@@ -229,7 +228,7 @@ class TestLettersApi:
         )
         client.put(
             f"/api/projects/{project_id}/fonts/pinyin/builtin",
-            json={"style": "han_serif"},
+            json={"style": "serif"},
         )
         row = _letters(client, project_id)[M_MACRON]
         assert row["status"] == "missing"
@@ -444,9 +443,9 @@ class TestSingleStoryA:
 
     @staticmethod
     def _font_path(style):
-        from mengshen.config.font_config import FontConfig, FontType
+        from mengshen.config import style_named
 
-        return FontConfig.get_alphabet_font_path(FontType(style))
+        return style_named(style).alphabet_font
 
     def _outlines(self, style):
         return _FontOutlines(str(self._font_path(style)), f"t:{style}")
@@ -456,11 +455,11 @@ class TestSingleStoryA:
 
         return bundled_glyphs.bundled_overrides_for_font(self._font_path(style))
 
-    def test_han_serif_a_family_is_alpha_plus_mark(self):
-        outlines = self._outlines("han_serif")
+    def test_serif_a_family_is_alpha_plus_mark(self):
+        outlines = self._outlines("serif")
         alpha = _font_glyph(outlines, "ɑ")
         plain = _font_glyph(outlines, "a")
-        overrides = self._overrides("han_serif")
+        overrides = self._overrides("serif")
         assert overrides["a"]["contours"] == alpha["contours"]
         alpha_box = _bbox(alpha["contours"])
         alpha_center = (alpha_box[0] + alpha_box[2]) / 2
@@ -512,7 +511,7 @@ class TestSingleStoryA:
             assert abs(mark_box[1] - body_box[3] - caron_gap) <= 1, letter
             assert glyph["advanceWidth"] == caron["advanceWidth"]
 
-    @pytest.mark.parametrize("style", ["han_serif", "handwritten"])
+    @pytest.mark.parametrize("style", ["serif", "handwritten"])
     def test_status_is_bundled(self, client, style):
         project_id = _project(client, style)
         letters = _letters(client, project_id)
@@ -524,14 +523,14 @@ class TestSingleStoryA:
     def test_lookup_preview_and_catalog_use_override(self, client, store):
         from webapp.backend.services import glyph_catalog, preview_composer
 
-        project_id = _project(client, "han_serif")
+        project_id = _project(client, "serif")
         client.put(
             f"/api/projects/{project_id}/fonts/base/builtin",
-            json={"style": "han_serif"},
+            json={"style": "serif"},
         )
         project = store.get(project_id)
-        overrides = self._overrides("han_serif")
-        outlines = self._outlines("han_serif")
+        overrides = self._overrides("serif")
+        outlines = self._outlines("serif")
         looked_up = custom_glyphs.lookup_glyph(project, outlines, "ǎ")
         assert looked_up is not None
         assert looked_up["contours"] == overrides["ǎ"]["contours"]

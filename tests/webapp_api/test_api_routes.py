@@ -3,6 +3,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from mengshen.config import style_named
+
 
 @pytest.fixture
 def client(store, monkeypatch):
@@ -52,26 +54,26 @@ class TestProjectRoutes:
         body = result.json()
         assert body["base_font"]["source"] == "builtin:handwritten"
         # The canvas is seeded from the handwritten preset of the font config.
-        from mengshen.config.font_config import FontConfig, FontType
+        from mengshen.config import FontType, style_of
 
-        preset = FontConfig.get_config(FontType.HANDWRITTEN).pinyin_canvas
+        preset = style_of(FontType.HANDWRITTEN).metadata.pinyin_canvas
         assert body["canvas"]["pinyin"]["base_line"] == preset.base_line
         assert body["license"]["base"]["acknowledged"] is False
         assert len(body["license"]["base"]["entries"]) > 0
 
-    def test_select_builtin_han_sans(self, client):
+    def test_select_builtin_sans(self, client):
         project = client.post("/api/projects", json={"name": "Test"}).json()
         result = client.put(
             f"/api/projects/{project['id']}/fonts/base/builtin",
-            json={"style": "han_sans"},
+            json={"style": "sans"},
         )
         assert result.status_code == 200
         body = result.json()
-        assert body["base_font"]["source"] == "builtin:han_sans"
-        # The canvas is seeded from the han_sans preset of the font config.
-        from mengshen.config.font_config import FontConfig, FontType
+        assert body["base_font"]["source"] == "builtin:sans"
+        # The canvas is seeded from the sans preset of the font config.
+        from mengshen.config import FontType, style_of
 
-        preset = FontConfig.get_config(FontType.HAN_SANS).pinyin_canvas
+        preset = style_of(FontType.SANS).metadata.pinyin_canvas
         assert body["canvas"]["pinyin"]["base_line"] == preset.base_line
         assert len(body["license"]["base"]["entries"]) > 0
 
@@ -87,11 +89,11 @@ class TestProjectRoutes:
         project = client.post("/api/projects", json={"name": "Test"}).json()
         client.put(
             f"/api/projects/{project['id']}/fonts/base/builtin",
-            json={"style": "han_serif"},
+            json={"style": "serif"},
         )
         client.put(
             f"/api/projects/{project['id']}/fonts/pinyin/builtin",
-            json={"style": "han_serif"},
+            json={"style": "serif"},
         )
         result = client.post(f"/api/projects/{project['id']}/build")
         assert result.status_code == 409
@@ -106,7 +108,7 @@ class TestBuildInvalidation:
         project = client.post("/api/projects", json={"name": "Test"}).json()
         client.put(
             f"/api/projects/{project['id']}/fonts/base/builtin",
-            json={"style": "han_serif"},
+            json={"style": "serif"},
         )
         # Simulate a completed build directly in the store
         saved = store.get(project["id"])
@@ -225,11 +227,10 @@ class TestDuoyinziRoutes:
 
 class TestPinyinFontUpload:
     def test_font_without_optional_eh_letters_accepted(self, client):
-        from mengshen.config.font_config import FontConstants
 
         project_id = client.post("/api/projects", json={"name": "T"}).json()["id"]
         # The Seto subset has no ê/ế/ề; they are optional pinyin letters
-        path = FontConstants.HANDWRITTEN_ALPHABET_FONT_PATH
+        path = style_named("handwritten").alphabet_font
         with open(path, "rb") as f:
             result = client.post(
                 f"/api/projects/{project_id}/fonts/pinyin",

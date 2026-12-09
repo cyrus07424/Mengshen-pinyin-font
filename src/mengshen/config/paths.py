@@ -12,9 +12,9 @@ JSON_TEMP_DIR = TEMP_DIR / "json"
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 
 # Font-specific directories
-HAN_SERIF_FONT_DIR = FONTS_DIR / "han-serif"
+SERIF_FONT_DIR = FONTS_DIR / "serif"
 HANDWRITTEN_FONT_DIR = FONTS_DIR / "handwritten"
-HAN_SANS_FONT_DIR = FONTS_DIR / "han-sans"
+SANS_FONT_DIR = FONTS_DIR / "sans"
 
 
 class ProjectPaths:

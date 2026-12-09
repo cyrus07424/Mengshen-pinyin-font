@@ -4,7 +4,14 @@ import argparse
 import sys
 from pathlib import Path
 
-from ..config import BuildInputs, FontType, ProjectPaths
+from ..config import (
+    STYLE_NAMES,
+    BuildInputs,
+    FontType,
+    ProjectPaths,
+    style_named,
+    style_of,
+)
 from ..generation import FontBuilder
 from ..utils.logging_config import get_logger, setup_logging
 
@@ -24,9 +31,9 @@ class FontGenerationCLI:
             formatter_class=argparse.RawDescriptionHelpFormatter,
             epilog="""
 Examples:
-  %(prog)s -t han_serif     Generate han serif style font
+  %(prog)s -t serif     Generate serif style font
   %(prog)s -t handwritten   Generate handwritten style font
-  %(prog)s -t han_sans      Generate han sans style font
+  %(prog)s -t sans     Generate sans style font
   %(prog)s --help           Show this help message
             """,
         )
@@ -34,9 +41,9 @@ Examples:
         parser.add_argument(
             "-t",
             "--style",
-            choices=["han_serif", "handwritten", "han_sans"],
-            default="han_serif",
-            help="Font style to generate (default: han_serif)",
+            choices=STYLE_NAMES,
+            default="serif",
+            help="Font style to generate (default: serif)",
         )
 
         parser.add_argument(
@@ -60,24 +67,11 @@ Examples:
 
     def _get_font_type(self, style_str: str) -> FontType:
         """Convert string to FontType enum."""
-        type_mapping = {
-            "han_serif": FontType.HAN_SERIF,
-            "handwritten": FontType.HANDWRITTEN,
-            "han_sans": FontType.HAN_SANS,
-        }
-        return type_mapping[style_str]
+        return style_named(style_str).font_type
 
     def _build_inputs(self, font_type: FontType) -> BuildInputs:
         """The files the build of this font type reads."""
-        if font_type == FontType.HAN_SERIF:
-            style = "han_serif"  # the pinyin letters come from M+
-        elif font_type == FontType.HANDWRITTEN:
-            style = "handwritten"  # the pinyin letters come from SetoFont
-        elif font_type == FontType.HAN_SANS:
-            style = "han_sans"  # the pinyin letters come from Sarasa Gothic SC
-        else:
-            raise ValueError(f"Unsupported font type: {font_type}")
-
+        style = style_of(font_type).name
         return BuildInputs(
             template=self.paths.get_temp_json_path(f"template_{style}"),
             alphabet_pinyin=self.paths.get_temp_json_path(
@@ -93,14 +87,7 @@ Examples:
         if custom_output:
             return custom_output
 
-        if font_type == FontType.HAN_SERIF:
-            filename = "Mengshen-HanSerif.ttf"
-        elif font_type == FontType.HANDWRITTEN:
-            filename = "Mengshen-Handwritten.ttf"
-        elif font_type == FontType.HAN_SANS:
-            filename = "Mengshen-HanSans.ttf"
-        else:
-            raise ValueError(f"Unsupported font type: {font_type}")
+        filename = style_of(font_type).output_file
 
         return self.paths.get_output_path(filename)
 

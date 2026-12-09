@@ -40,7 +40,7 @@ From the repository root (the worktree root in `.claude/worktrees/*`). About 25 
 sh .claude/skills/phrase-interference/scripts/run.sh
 ```
 
-It builds `han_serif` and `handwritten` from the working tree, uncommitted edits included, into `.claude/tmp/phrase-interference/<time>/` (gitignored) and runs `scripts/check.py --fonts <that dir>`. Options after `run.sh` go to `check.py` (`--limit N`, `--styles han_serif`). To check fonts that are already built, for example a `verify` run, call `check.py --fonts "$RUN/build/head"` directly.
+It builds `serif` and `handwritten` from the working tree, uncommitted edits included, into `.claude/tmp/phrase-interference/<time>/` (gitignored) and runs `scripts/check.py --fonts <that dir>`. Options after `run.sh` go to `check.py` (`--limit N`, `--styles serif`). To check fonts that are already built, for example a `verify` run, call `check.py --fonts "$RUN/build/head"` directly.
 
 The build reads `outputs/`. After a change to `phrases.txt`, `overwrite.txt` or the generation scripts, regenerate first (the commands are in `CLAUDE.md`), otherwise the fonts show the old rules.
 
@@ -51,7 +51,7 @@ Afterwards run `git status --short`. If it lists tracked `tmp/json` files, run `
 One line per font, then the comparison with the known findings:
 
 ```text
-han_serif: 2249 phrases, 4130 ambiguous, 8118 checked, 0 violations
+serif: 2249 phrases, 4130 ambiguous, 8118 checked, 0 violations
 handwritten: 2249 phrases, 4130 ambiguous, 8118 checked, 0 violations
 known findings still violated: 0
 RESULT: OK (no violation beyond the known findings)
@@ -80,7 +80,7 @@ Before this shape (up to commit `3ceee80`) a multi or overlap rule consumed ever
 Check in this order.
 
 1. **Stale outputs.** Run `python -m pytest tests/unit/data/test_pattern_table_consistency.py -q`. If it fails, regenerate and rerun.
-2. **Expectation.** Shape the text yourself: `python .claude/skills/verify/scripts/shape.py --font <dir>/han_serif.ttf 处分外`. Compare with the readings of both phrases in `phrases.txt`. If the font shows what the phrases say, `check.py` is wrong (how it finds occurrences, the nesting rule, or the default reading); fix the script, not the fonts.
+2. **Expectation.** Shape the text yourself: `python .claude/skills/verify/scripts/shape.py --font <dir>/serif.ttf 处分外`. Compare with the readings of both phrases in `phrases.txt`. If the font shows what the phrases say, `check.py` is wrong (how it finds occurrences, the nesting rule, or the default reading); fix the script, not the fonts.
 3. **Cause.** If the font really shows another reading, it is a real violation.
    - After a `phrases.txt` change: the new phrase stops, or is stopped by, a listed phrase it overlaps. This is a data policy fork. Put it to the operator with `AskUserQuestion` (keep the phrase and record the finding, drop or reword the phrase), as `CLAUDE.md` requires.
    - After a code change to the covered files: the change made rules interfere more. Treat it as a regression of that change.
@@ -95,15 +95,15 @@ Sync commit: `83f572f` (master, 2026-12-06). At this commit the check and this f
 | Covered | What the check relies on |
 | --- | --- |
 | `res/phonics/duo_yin_zi/phrases.txt`, `outputs/merged-mapping-table.txt` | the phrases, their readings, and each character's default reading (data; changes move the counts and the known findings) |
-| `res/phonics/duo_yin_zi/scripts/phrase_source.py`: `classify`, `containment_pairs`, `rule_order`, `derive_overlap`, `_rule_for`, `_inner_marks` | a nested phrase whose reading disagrees is overruled by the longer one; rules are ordered longest first; every position a nested phrase changes is one the longer phrase changes or marks `ignore`; a nested phrase that agrees forms no family and relies on context that matches the reading glyph |
-| `res/phonics/duo_yin_zi/scripts/make_pattern_table.py`: `make_single_table`, `compress_single_table`, `make_multi_table`, `make_overlap_table` | one rule per phrase with a non-default reading |
+| `src/mengshen/phonics/phrase_source.py`: `classify`, `containment_pairs`, `rule_order`, `derive_overlap`, `_rule_for`, `_inner_marks` | a nested phrase whose reading disagrees is overruled by the longer one; rules are ordered longest first; every position a nested phrase changes is one the longer phrase changes or marks `ignore`; a nested phrase that agrees forms no family and relies on context that matches the reading glyph |
+| `src/mengshen/phonics/make_pattern_table.py`: `make_single_table`, `compress_single_table`, `make_multi_table`, `make_overlap_table` | one rule per phrase with a non-default reading |
 | `src/mengshen/tables/gsub_table_generator.py`: `_make_rclt0_feature`, `_make_rclt1_feature`, `_make_rclt2_feature`, `_phrase_rules`, `_make_lookup_order` | one-glyph inputs that match only the original glyph; context that also matches the phrase's reading glyph; the order `lookup_rclt_0`, `_1`, `_2` |
 | `.claude/skills/reading-triage/scripts/phrase_check.py`: `Shaper`, `build` | building the fonts and decoding a shaped glyph to a reading |
 
 See what changed since the sync commit:
 
 ```bash
-git log --oneline 83f572f..HEAD -- res/phonics/duo_yin_zi/scripts src/mengshen/tables/gsub_table_generator.py .claude/skills/reading-triage/scripts/phrase_check.py
+git log --oneline 83f572f..HEAD -- res/phonics/duo_yin_zi/scripts src/mengshen/phonics src/mengshen/tables/gsub_table_generator.py .claude/skills/reading-triage/scripts/phrase_check.py
 ```
 
 - Data-only changes (`phrases.txt`, readings) need a run, not a sync.

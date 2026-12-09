@@ -13,15 +13,18 @@ OSS の多音字に対応した拼音フォント及びその作成ツールで�
 
 ## フォントのプレビュー
 
-![explain_han_serif](./imgs/explain_han_serif.png)
+![explain_serif](./imgs/explain_serif.png)
 ![explain_handwritten](./imgs/explain_handwritten.png)
 
 ## ダウンロードとインストール
 
 **[ダウンロード](https://github.com/MaruTama/Mengshen-pinyin-font/releases)**
 
-リリースの Assets から `Mengshen-HanSerif.ttf`（宋体）、`Mengshen-Handwritten.ttf`（手書き）、`Mengshen-HanSans.ttf`（ゴシック）のいずれかをダウンロードしてください。
+リリースの Assets から `Mengshen-Serif.ttf`（宋体）か `Mengshen-Handwritten.ttf`（手書き）か `Mengshen-Sans.ttf`（ゴシック）をダウンロードしてください。
 フォントの中に表示されるバージョンはリリースと対応します。たとえば "Version 2.001" はリリース 2.0.1 です。
+
+フォントの一覧では **萌神明朝体**・**萌神手書き体**・**萌神ゴシック体**（英語の環境では Mengshen Serif・Mengshen Handwritten・Mengshen Sans）と表示されます。
+3.0.0 より前の宋体は `Mengshen-HanSerif.ttf` で、名前は「Mengshen-HanSerif」（Windows では「Mengshen-Regular」）、手書き体の名前は「Mengshen-Handwritten」でした。古いフォントを削除してから新しいフォントを入れ、文書のフォントを新しい名前で選び直してください。
 
 インストール方法:
 
@@ -45,9 +48,9 @@ OSS の多音字に対応した拼音フォント及びその作成ツールで�
 
 | バリアント | スタイル | ベースフォント |
 | :-: | :-: | :-: |
-| Mengshen-HanSerif | 宋体 | Source Han Serif + M+ M Type-1 |
-| Mengshen-Handwritten | 手書き | Xiaolai Mono SC + SetoFontSP |
-| Mengshen-HanSans | ゴシック | Sarasa Gothic SC |
+| Mengshen Serif（萌神明朝体） | 宋体 | Source Han Serif + M+ M Type-1 |
+| Mengshen Handwritten（萌神手書き体） | 手書き | Xiaolai Mono SC + SetoFontSP |
+| Mengshen Sans（萌神ゴシック体） | ゴシック | Sarasa Gothic SC |
 
 ## 多音字の仕組み
 
@@ -99,7 +102,7 @@ OSS の多音字に対応した拼音フォント及びその作成ツールで�
 
 ## フォントの生成
 
-`scripts/build-fonts.sh` が 3 書体を `outputs/` に生成します。プロジェクトの依存パッケージを入れた Python（`uv sync`）が必要です。otfcc-rs のツールはスクリプトがダウンロードします（Linux x64 と macOS arm64）。
+`scripts/build-fonts.sh` が 2 書体を `outputs/` に生成します。プロジェクトの依存パッケージを入れた Python（`uv sync`）が必要です。otfcc-rs のツールはスクリプトがダウンロードします（Linux x64 と macOS arm64）。
 
 ```bash
 git submodule update --init res/pinyin-data
@@ -110,9 +113,9 @@ uv run scripts/build-fonts.sh
 1 書体だけ生成するときは、書体を指定します。
 
 ```bash
-uv run scripts/build-fonts.sh han_serif
+uv run scripts/build-fonts.sh serif
 uv run scripts/build-fonts.sh handwritten
-uv run scripts/build-fonts.sh han_sans
+uv run scripts/build-fonts.sh sans
 ```
 
 詳細とほかの環境での手順は [フォント生成ガイド（英語）](./docs/dev/BUILD.md) を参照してください。

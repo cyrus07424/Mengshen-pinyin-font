@@ -7,10 +7,10 @@ tmp/json/template_temp.json
 tmp/json/template_glyf.json
 tmp/json/template_output.json
 tmp/json/template_glyf_handwritten.json
-tmp/json/template_glyf_han_serif.json
-tmp/json/template_han_serif*
+tmp/json/template_glyf_serif.json
+tmp/json/template_serif*
 tmp/json/template_handwritten*
-tmp/json/template_han_sans*
+tmp/json/template_sans*
 tmp/cmap.json
 tools/SVGCleaner.app
 tools/ttf2ufo.pe
@@ -46,9 +46,9 @@ tmp/json/*_proj_*.json
 outputs/webapp/
 
 # built font binaries
-outputs/Mengshen-HanSerif.ttf
+outputs/Mengshen-Serif.ttf
 outputs/Mengshen-Handwritten.ttf
-outputs/Mengshen-HanSans.ttf
+outputs/Mengshen-Sans.ttf
 
 # Claude Code local state
 .claude/tmp/
