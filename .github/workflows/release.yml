@@ -6,6 +6,12 @@ name: Release Fonts
 # pyproject.toml and CHANGELOG.md). Merging it tags vX.Y.Z and opens a draft
 # release; the fonts are then built from that tag, checked, attached, and the
 # release is published.
+#
+# This fork uses the built-in GITHUB_TOKEN instead of a personal token:
+# master has no branch protection and no required status checks, so a pull
+# request opened with GITHUB_TOKEN can still be merged here (upstream needed
+# a personal token because its master requires checks, and a pull request
+# opened with GITHUB_TOKEN starts no workflow).
 on:
   push:
     branches: [master]
@@ -27,9 +33,6 @@ jobs:
       group: release-please
       cancel-in-progress: false
 
-    # Holds RELEASE_PLEASE_TOKEN (an environment secret)
-    environment: CI
-
     permissions:
       contents: write
       issues: write
@@ -40,28 +43,13 @@ jobs:
       tag_name: ${{ steps.release.outputs.tag_name }}
 
     steps:
-      # A pull request opened with GITHUB_TOKEN starts no workflow, so the
-      # release pull request would never get the checks master requires.
-      # release-please therefore works with a personal token. It expires:
-      # fail here, by name, instead of leaving the release pull request stale.
-      - name: The release token must be set and alive
-        env:
-          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
-        run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::error::RELEASE_PLEASE_TOKEN is empty: register it as a secret of the CI environment"
-            exit 1
-          fi
-          if ! gh api "repos/$GITHUB_REPOSITORY" --silent; then
-            echo "::error::RELEASE_PLEASE_TOKEN was refused (expired or revoked?): create a new fine-grained token (Contents, Pull requests, Issues: read and write) and update the secret"
-            exit 1
-          fi
-
+      # release-please runs with the built-in GITHUB_TOKEN (see the note at
+      # the top of this file), so there is no personal token to check here.
       # Reads release-please-config.json and .release-please-manifest.json
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
         with:
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
   publish-fonts:
     name: Build, check and publish the fonts
