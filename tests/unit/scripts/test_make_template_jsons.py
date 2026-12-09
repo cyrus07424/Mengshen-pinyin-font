@@ -6,7 +6,11 @@ from typing import override
 
 import pytest
 
-from mengshen.scripts.make_template_jsons import TemplateJsonMaker
+from mengshen.scripts.make_template_jsons import (
+    TemplateJsonMaker,
+    parse_args,
+    template_dir_for,
+)
 from mengshen.utils.shell_utils import CommandFailedError, ShellExecutor
 
 
@@ -136,3 +140,9 @@ def test_a_failing_otfccdump_stops_and_the_next_run_dumps_again(font, directory)
     maker.make_template(str(font), directory)
     assert len(shell.dumps) == 2
     assert (directory / "font.template.json").exists()
+
+
+@pytest.mark.unit
+def test_han_sans_is_a_style_with_its_own_template_directory():
+    assert parse_args(["--style", "han_sans"]).style == "han_sans"
+    assert template_dir_for("han_sans").name == "template_han_sans"

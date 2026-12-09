@@ -60,6 +60,9 @@ class TestFontGenerationCLI:
         args = parser.parse_args(["--style", "handwritten"])
         assert args.style == "handwritten"
 
+        args = parser.parse_args(["-t", "han_sans"])
+        assert args.style == "han_sans"
+
         # Test invalid choice
         with pytest.raises(SystemExit):
             parser.parse_args(["-t", "invalid_style"])
@@ -110,6 +113,7 @@ class TestFontGenerationCLI:
 
         assert cli._get_font_type("han_serif") == FontType.HAN_SERIF
         assert cli._get_font_type("handwritten") == FontType.HANDWRITTEN
+        assert cli._get_font_type("han_sans") == FontType.HAN_SANS
 
         # Test invalid type
         with pytest.raises(KeyError):
@@ -147,6 +151,19 @@ class TestFontGenerationCLI:
         )
 
     @pytest.mark.unit
+    def test_build_inputs_han_sans(self):
+        """Test template paths for han sans."""
+        mock_paths = Mock(spec=ProjectPaths)
+        mock_paths.get_temp_json_path.side_effect = lambda x: Path(f"/temp/{x}")
+        mock_paths.outputs_dir = Path("/outputs")
+
+        cli = FontGenerationCLI(paths=mock_paths)
+        paths = cli._build_inputs(FontType.HAN_SANS)
+
+        assert paths.template == Path("/temp/template_han_sans")
+        assert paths.alphabet_pinyin == Path("/temp/alphabet_for_pinyin_han_sans.json")
+
+    @pytest.mark.unit
     def test_build_inputs_unsupported_type(self):
         """Test template paths with unsupported font type."""
         cli = FontGenerationCLI()
@@ -169,6 +186,10 @@ class TestFontGenerationCLI:
         # Test handwritten default
         output_path = cli._get_output_path(FontType.HANDWRITTEN, None)
         assert output_path == Path("/outputs/Mengshen-Handwritten.ttf")
+
+        # Test han sans default
+        output_path = cli._get_output_path(FontType.HAN_SANS, None)
+        assert output_path == Path("/outputs/Mengshen-HanSans.ttf")
 
     @pytest.mark.unit
     def test_get_output_path_custom(self):
@@ -323,6 +344,9 @@ class TestCLIConfiguration:
 
         handwritten_output = cli._get_output_path(FontType.HANDWRITTEN, None)
         assert handwritten_output.name == "Mengshen-Handwritten.ttf"
+
+        han_sans_output = cli._get_output_path(FontType.HAN_SANS, None)
+        assert han_sans_output.name == "Mengshen-HanSans.ttf"
 
         # Test custom output path
         custom_path = Path("/custom/output.ttf")
