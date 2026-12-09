@@ -132,6 +132,9 @@ class TestRealBundles:
         ("style", "letters"),
         [
             ("han_serif", {"ê̄", "ê̌", "m̄", "m̀"}),
+            # Sarasa Gothic SC has every precomposed pinyin letter; only the
+            # letters without a code point are composed.
+            ("han_sans", {"ê̄", "ê̌", "m̄", "m̀"}),
             (
                 "handwritten",
                 {
@@ -161,6 +164,8 @@ class TestRealBundles:
         [
             # mplus: every a-family glyph is double-story -> ɑ (+ tone mark)
             ("han_serif", {"a", "ā", "á", "ǎ", "à"}),
+            # Sarasa (Inter): a-family is double-story too -> ɑ (+ tone mark)
+            ("han_sans", {"a", "ā", "á", "ǎ", "à"}),
             # Seto: only ǎ is single-story; a ā á à are rebuilt on its body
             ("handwritten", {"a", "ā", "á", "à"}),
         ],

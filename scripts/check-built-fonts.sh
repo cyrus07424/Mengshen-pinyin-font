@@ -3,9 +3,10 @@
 #
 #   scripts/check-built-fonts.sh [--fonts-dir DIR] [STYLE ...]
 #
-# STYLE is han_serif or handwritten (default: both). The fonts are
-# DIR/Mengshen-HanSerif.ttf and DIR/Mengshen-Handwritten.ttf (DIR defaults to
-# outputs/). For each requested style it runs
+# STYLE is han_serif, handwritten or han_sans (default: all). The fonts are
+# DIR/Mengshen-HanSerif.ttf, DIR/Mengshen-Handwritten.ttf and
+# DIR/Mengshen-HanSans.ttf (DIR defaults to outputs/). For each requested style
+# it runs
 #   1. tests/integration/test_built_font_gsub.py (GSUB parses, aalt covers the
 #      homographs), and
 #   2. yomilint check with that style's baseline (a missing reading is an ERROR).
@@ -25,17 +26,18 @@ while [ $# -gt 0 ]; do
       [ $# -ge 2 ] || { echo "error: --fonts-dir needs a directory" >&2; exit 2; }
       fonts_dir="$(cd "$2" 2>/dev/null && pwd)" || { echo "error: no such directory: $2" >&2; exit 2; }
       shift 2 ;;
-    han_serif|handwritten) styles+=("$1"); shift ;;
-    *) echo "usage: $0 [--fonts-dir DIR] [han_serif|handwritten ...]" >&2; exit 2 ;;
+    han_serif|handwritten|han_sans) styles+=("$1"); shift ;;
+    *) echo "usage: $0 [--fonts-dir DIR] [han_serif|handwritten|han_sans ...]" >&2; exit 2 ;;
   esac
 done
-[ ${#styles[@]} -gt 0 ] || styles=(han_serif handwritten)
+[ ${#styles[@]} -gt 0 ] || styles=(han_serif handwritten han_sans)
 
 failed=0
 for style in "${styles[@]}"; do
   case "$style" in
     han_serif)   name=Mengshen-HanSerif;   select=HanSerif ;;
     handwritten) name=Mengshen-Handwritten; select=Handwritten ;;
+    han_sans)    name=Mengshen-HanSans;    select=HanSans ;;
   esac
   font="$fonts_dir/$name.ttf"
   echo "== $style: $font"

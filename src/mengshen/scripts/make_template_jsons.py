@@ -72,7 +72,7 @@ def parse_args(args: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--style",
         required=True,
-        choices=["han_serif", "handwritten"],
+        choices=["han_serif", "handwritten", "han_sans"],
         help="Font style to process.",
     )
     return parser.parse_args(args)
@@ -86,6 +86,8 @@ def make_template_main(args: list[str] | None = None) -> None:
 
     if options.style == "han_serif":
         font_type = FontType.HAN_SERIF
+    elif options.style == "han_sans":
+        font_type = FontType.HAN_SANS
     else:
         font_type = FontType.HANDWRITTEN
 

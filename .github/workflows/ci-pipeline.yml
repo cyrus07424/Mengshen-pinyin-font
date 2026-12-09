@@ -89,7 +89,7 @@ jobs:
 
     strategy:
       matrix:
-        font-style: [han_serif, handwritten]
+        font-style: [han_serif, handwritten, han_sans]
 
     steps:
       - name: Checkout code

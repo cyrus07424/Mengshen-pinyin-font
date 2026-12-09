@@ -1,4 +1,4 @@
-"""The name records of the two fonts (the OpenType `name` table).
+"""The name records of the three fonts (the OpenType `name` table).
 
 A record is a string for one name ID on one platform. The Macintosh records
 are in English; the Windows records carry the names in Chinese and Japanese.
@@ -148,6 +148,54 @@ HANDWRITTEN: list[FontNameEntry] = [
         {
             NameID.FAMILY: "萌神 手写体 CN",
             NameID.FULL_NAME: "萌神 手写体 CN",
+        },
+    ),
+]
+
+# The base font is Sarasa Gothic SC. Its copyright below is the one the
+# Sarasa Gothic SC font itself carries (name ID 0), with the project line
+# added; "Sarasa" is a Reserved Font Name of the OFL, so the built font is
+# named Mengshen-HanSans and credits Sarasa here instead.
+HAN_SANS: list[FontNameEntry] = [
+    *_records(
+        MAC_ENGLISH,
+        {
+            NameID.COPYRIGHT: "Copyright (c) 2015-2025, Renzhi Li (aka. Belleve Invis, belleve@typeof.net). Portions Copyright (c) 2016 The Inter Project Authors. Portions Copyright (c) 2014-2021 Adobe Systems Incorporated (http://www.adobe.com/). Portions Copyright (c) 2012 Google Inc.\n[Mengshen PROJECT] Copyright(c) 2020 mengshen project",
+            NameID.FAMILY: "Mengshen-HanSans",
+            NameID.SUBFAMILY: "Regular",
+            NameID.UNIQUE_ID: f"{VERSION};MENGSHEN;Mengshen-HanSans",
+            NameID.FULL_NAME: "Mengshen-HanSans",
+            NameID.VERSION: f"Version {VERSION}",
+            NameID.POSTSCRIPT_NAME: "Mengshen-HanSans-SC",
+            NameID.TRADEMARK: "Mengshen HanSans SC",
+            NameID.DESIGNER: "[Sarasa Gothic]\nRenzhi Li (aka. Belleve Invis)\n[mengshen project] Yuya Maruyama",
+            NameID.VENDOR_URL: "http://www.mengshen-project.com/",
+            NameID.LICENSE: 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.',
+            NameID.LICENSE_URL: "http://scripts.sil.org/OFL",
+        },
+    ),
+    *_records(
+        WINDOWS_ENGLISH,
+        {
+            NameID.COPYRIGHT: "Copyright (c) 2015-2025, Renzhi Li (aka. Belleve Invis, belleve@typeof.net). Portions Copyright (c) 2016 The Inter Project Authors. Portions Copyright (c) 2014-2021 Adobe Systems Incorporated (http://www.adobe.com/). Portions Copyright (c) 2012 Google Inc.\n[萌神PROJECT] Copyright(c) 2020 mengshen project",
+            NameID.FAMILY: "Mengshen-HanSans",
+            NameID.SUBFAMILY: "Regular",
+            NameID.UNIQUE_ID: f"{VERSION};MENGSHEN;Mengshen-HanSans",
+            NameID.FULL_NAME: "Mengshen-HanSans",
+            NameID.VERSION: f"Version {VERSION}",
+            NameID.POSTSCRIPT_NAME: "Mengshen-HanSans-SC",
+            NameID.TRADEMARK: "萌神 ゴシック体 SC",
+            NameID.DESIGNER: "[Sarasa Gothic]\nRenzhi Li (aka. Belleve Invis)\n[mengshen project] Yuya Maruyama 丸山裕也 (Tama)",
+            NameID.VENDOR_URL: "http://www.mengshen-project.com/",
+            NameID.LICENSE: 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.',
+            NameID.LICENSE_URL: "http://scripts.sil.org/OFL",
+        },
+    ),
+    *_records(
+        WINDOWS_JAPANESE,
+        {
+            NameID.FAMILY: "萌神 ゴシック体 SC",
+            NameID.FULL_NAME: "萌神 ゴシック体 SC",
         },
     ),
 ]

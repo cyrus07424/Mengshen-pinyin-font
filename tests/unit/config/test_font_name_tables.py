@@ -2,7 +2,7 @@
 
 import pytest
 
-from mengshen.config.font_name_tables import HAN_SERIF, HANDWRITTEN
+from mengshen.config.font_name_tables import HAN_SANS, HAN_SERIF, HANDWRITTEN
 
 MACINTOSH = 1
 MAC_ROMAN = 0
@@ -11,7 +11,9 @@ WINDOWS_UNICODE_BMP = 1
 
 
 @pytest.mark.parametrize(
-    "table", [HAN_SERIF, HANDWRITTEN], ids=["han_serif", "handwritten"]
+    "table",
+    [HAN_SERIF, HANDWRITTEN, HAN_SANS],
+    ids=["han_serif", "handwritten", "han_sans"],
 )
 def test_mac_roman_records_hold_only_mac_roman_text(table):
     """A Mac Roman record is written in Mac Roman: other characters turn into "?"."""
@@ -27,7 +29,9 @@ def test_mac_roman_records_hold_only_mac_roman_text(table):
 
 
 @pytest.mark.parametrize(
-    "table", [HAN_SERIF, HANDWRITTEN], ids=["han_serif", "handwritten"]
+    "table",
+    [HAN_SERIF, HANDWRITTEN, HAN_SANS],
+    ids=["han_serif", "handwritten", "han_sans"],
 )
 def test_windows_copyright_keeps_the_project_name_in_hanzi(table):
     copyrights = [
@@ -41,7 +45,9 @@ def test_windows_copyright_keeps_the_project_name_in_hanzi(table):
 
 
 @pytest.mark.parametrize(
-    "table", [HAN_SERIF, HANDWRITTEN], ids=["han_serif", "handwritten"]
+    "table",
+    [HAN_SERIF, HANDWRITTEN, HAN_SANS],
+    ids=["han_serif", "handwritten", "han_sans"],
 )
 def test_windows_records_use_the_unicode_encoding(table):
     """Encoding 0 is for symbol fonts: a reader that picks the Unicode records skips it."""

@@ -25,9 +25,11 @@ class TestFontConfig:
         # Should not raise any exceptions
         han_serif_config = FontConfig.get_config(FontType.HAN_SERIF)
         handwritten_config = FontConfig.get_config(FontType.HANDWRITTEN)
+        han_sans_config = FontConfig.get_config(FontType.HAN_SANS)
 
         assert isinstance(han_serif_config, FontMetadata)
         assert isinstance(handwritten_config, FontMetadata)
+        assert isinstance(han_sans_config, FontMetadata)
 
     @pytest.mark.unit
     @pytest.mark.parametrize(
@@ -58,6 +60,20 @@ class TestFontConfig:
                     },
                     "hanzi_canvas": {"width": 1000.0, "height": 1000.0},
                     "is_avoid_overlapping_mode": True,
+                    "x_scale_reduction_for_avoid_overlapping": 0.1,
+                },
+            ),
+            (
+                FontType.HAN_SANS,
+                {
+                    "pinyin_canvas": {
+                        "width": 850.0,
+                        "height": 283.3,
+                        "base_line": 935.0,
+                        "tracking": 22.145,
+                    },
+                    "hanzi_canvas": {"width": 1000.0, "height": 1000.0},
+                    "is_avoid_overlapping_mode": False,
                     "x_scale_reduction_for_avoid_overlapping": 0.1,
                 },
             ),
@@ -149,15 +165,25 @@ class TestFontConfig:
         """Test that FontType enum has expected values."""
         assert FontType.HAN_SERIF.value == "han_serif"
         assert FontType.HANDWRITTEN.value == "handwritten"
+        assert FontType.HAN_SANS.value == "han_sans"
         assert FontType.CUSTOM.value == "custom"
 
         # Preset types have configs; CUSTOM requires explicit injection
-        for font_type in [FontType.HAN_SERIF, FontType.HANDWRITTEN]:
+        for font_type in [FontType.HAN_SERIF, FontType.HANDWRITTEN, FontType.HAN_SANS]:
             config = FontConfig.get_config(font_type)
             assert isinstance(config, FontMetadata)
 
         with pytest.raises(ValueError):
             FontConfig.get_config(FontType.CUSTOM)
+
+    @pytest.mark.unit
+    def test_han_sans_font_paths(self):
+        """The han_sans base font is Sarasa Gothic SC, its own alphabet font."""
+        font_path = FontConfig.get_font_path(FontType.HAN_SANS)
+
+        assert font_path.name == "SarasaGothicSC-Regular.ttf"
+        assert font_path.parent.name == "han-sans"
+        assert FontConfig.get_alphabet_font_path(FontType.HAN_SANS) == font_path
 
 
 class TestPinyinCanvas:

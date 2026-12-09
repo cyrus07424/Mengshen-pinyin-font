@@ -20,7 +20,7 @@ English | [简体中文](./README_zh.md) | [日本語](./README_ja.md)
 
 **[Download](https://github.com/MaruTama/Mengshen-pinyin-font/releases)**
 
-From a release's Assets, download `Mengshen-HanSerif.ttf` (serif) or `Mengshen-Handwritten.ttf` (handwritten).
+From a release's Assets, download `Mengshen-HanSerif.ttf` (serif), `Mengshen-Handwritten.ttf` (handwritten) or `Mengshen-HanSans.ttf` (sans).
 The version shown inside the font matches the release: "Version 2.001" is release 2.0.1.
 
 How to install a font:
@@ -41,12 +41,13 @@ Intended for learners of Chinese and Japanese.
 - Context-aware homograph (多音字) switching
 - Manual switching via Unicode IVS
 - Simplified, Traditional, Japanese, Hiragana, Katakana
-- Two styles (Serif, Handwritten)
+- Three styles (Serif, Handwritten, Sans)
 
 | Variant | Style | Based on |
 | :-: | :-: | :-: |
 | Mengshen-HanSerif | Serif | Source Han Serif + M+ M Type-1 |
 | Mengshen-Handwritten | Handwritten | Xiaolai Mono SC + SetoFontSP |
+| Mengshen-HanSans | Sans (Gothic) | Sarasa Gothic SC |
 
 ## How homographs work
 
@@ -111,6 +112,7 @@ To build one style only, name it:
 ```bash
 uv run scripts/build-fonts.sh han_serif
 uv run scripts/build-fonts.sh handwritten
+uv run scripts/build-fonts.sh han_sans
 ```
 
 See the [Build Guide](./docs/dev/BUILD.md) for details and other platforms.

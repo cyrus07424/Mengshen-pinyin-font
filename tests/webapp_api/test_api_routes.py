@@ -59,6 +59,22 @@ class TestProjectRoutes:
         assert body["license"]["base"]["acknowledged"] is False
         assert len(body["license"]["base"]["entries"]) > 0
 
+    def test_select_builtin_han_sans(self, client):
+        project = client.post("/api/projects", json={"name": "Test"}).json()
+        result = client.put(
+            f"/api/projects/{project['id']}/fonts/base/builtin",
+            json={"style": "han_sans"},
+        )
+        assert result.status_code == 200
+        body = result.json()
+        assert body["base_font"]["source"] == "builtin:han_sans"
+        # The canvas is seeded from the han_sans preset of the font config.
+        from mengshen.config.font_config import FontConfig, FontType
+
+        preset = FontConfig.get_config(FontType.HAN_SANS).pinyin_canvas
+        assert body["canvas"]["pinyin"]["base_line"] == preset.base_line
+        assert len(body["license"]["base"]["entries"]) > 0
+
     def test_acknowledge_requires_font(self, client):
         project = client.post("/api/projects", json={"name": "Test"}).json()
         result = client.post(

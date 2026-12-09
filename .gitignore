@@ -10,6 +10,7 @@ tmp/json/template_glyf_handwritten.json
 tmp/json/template_glyf_han_serif.json
 tmp/json/template_han_serif*
 tmp/json/template_handwritten*
+tmp/json/template_han_sans*
 tmp/cmap.json
 tools/SVGCleaner.app
 tools/ttf2ufo.pe
@@ -47,6 +48,7 @@ outputs/webapp/
 # built font binaries
 outputs/Mengshen-HanSerif.ttf
 outputs/Mengshen-Handwritten.ttf
+outputs/Mengshen-HanSans.ttf
 
 # Claude Code local state
 .claude/tmp/
